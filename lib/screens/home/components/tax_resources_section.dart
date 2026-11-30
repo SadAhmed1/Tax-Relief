@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/app_colors.dart';
 import '../../../core/app_text_styles.dart';
+import '../../../routes.dart';
 import '../../../widgets/filter_chip_row.dart';
 
 class TaxResourcesSection extends StatelessWidget {
@@ -32,7 +33,7 @@ class TaxResourcesSection extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             GestureDetector(
-              onTap: () {},
+              onTap: () => Navigator.of(context).pushNamed(AppRoutes.articles),
               child: Text(
                 'See All',
                 style: AppTextStyles.bodySmall.copyWith(
@@ -85,7 +86,9 @@ class _ArticleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pushNamed(AppRoutes.articleDetails),
+      child: Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.backgroundWhite,
@@ -149,6 +152,7 @@ class _ArticleCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

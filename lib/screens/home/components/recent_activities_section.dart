@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/app_colors.dart';
 import '../../../core/app_text_styles.dart';
+import '../../../routes.dart';
 
 class RecentActivitiesSection extends StatelessWidget {
   const RecentActivitiesSection({super.key});
@@ -13,12 +14,6 @@ class RecentActivitiesSection extends StatelessWidget {
       children: const [
         _SectionHeader(title: 'Recent activities'),
         SizedBox(height: 12),
-        _ActivityItem(
-          title: 'Income Tax Calculation',
-          subtitle: "Here's how to calculate your income tax..",
-          time: '26 minutes',
-        ),
-        SizedBox(height: 10),
         _ActivityItem(
           title: 'Income Tax Calculation',
           subtitle: "Here's how to calculate your income tax..",
@@ -49,7 +44,8 @@ class _SectionHeader extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         GestureDetector(
-          onTap: () {},
+          onTap: () =>
+              Navigator.of(context).pushNamed(AppRoutes.chatHistory),
           child: Text(
             'See All',
             style: AppTextStyles.bodySmall.copyWith(
@@ -76,7 +72,9 @@ class _ActivityItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pushNamed(AppRoutes.chat),
+      child: Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.backgroundWhite,
@@ -136,6 +134,7 @@ class _ActivityItem extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

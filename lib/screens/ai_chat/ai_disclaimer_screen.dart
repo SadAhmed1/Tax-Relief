@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 import '../../widgets/common_widgets.dart';
 import 'ai_chat_widgets.dart';
+import 'components/disclaimer_content.dart';
 import 'new_chat_screen.dart';
 
 class AiDisclaimerScreen extends StatefulWidget {
@@ -71,66 +72,9 @@ class _AiDisclaimerScreenState extends State<AiDisclaimerScreen> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(26, 24, 26, 24),
                   children: [
-                    Center(
-                      child: Container(
-                        width: 96,
-                        height: 96,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.55),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.smart_toy_outlined,
-                            size: 44, color: AppColors.primary),
-                      ),
-                    ),
+                    const DisclaimerHero(),
                     const SizedBox(height: 22),
-                    Text(
-                      'Before you start',
-                      textAlign: TextAlign.center,
-                      style: pjs(
-                        size: 26,
-                        weight: FontWeight.w700,
-                        color: const Color(0xFF111827),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'TaxRelief gpt. uses AI to give general tax\ninformation.',
-                      textAlign: TextAlign.center,
-                      style: pjs(
-                        size: 13,
-                        weight: FontWeight.w400,
-                        color: const Color(0xFF6B7280),
-                        height: 20 / 13,
-                      ),
-                    ),
-                    const SizedBox(height: 22),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.95),
-                        borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.04),
-                            blurRadius: 16,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        children: [
-                          for (var i = 0; i < _points.length; i++) ...[
-                            if (i > 0) const SizedBox(height: 16),
-                            _DisclaimerRow(
-                              icon: _points[i].$1,
-                              title: _points[i].$2,
-                              body: _points[i].$3,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
+                    const DisclaimerPointsCard(points: _points),
                     const SizedBox(height: 18),
                     GestureDetector(
                       onTap: () => setState(() => _agreed = !_agreed),
@@ -229,63 +173,6 @@ class _AiDisclaimerScreenState extends State<AiDisclaimerScreen> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _DisclaimerRow extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String body;
-
-  const _DisclaimerRow({
-    required this.icon,
-    required this.title,
-    required this.body,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: AppColors.backgroundMint,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(icon, size: 22, color: AppColors.primary),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: pjs(
-                  size: 15,
-                  weight: FontWeight.w700,
-                  color: const Color(0xFF111827),
-                  height: 21 / 15,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                body,
-                style: pjs(
-                  size: 12,
-                  weight: FontWeight.w400,
-                  color: const Color(0xFF6B7280),
-                  height: 18 / 12,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

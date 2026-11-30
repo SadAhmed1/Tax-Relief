@@ -11,16 +11,19 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        ClipOval(
-          child: Image.asset(
-            AppAssets.profile,
-            width: 44,
-            height: 44,
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) => const CircleAvatar(
-              radius: 22,
-              backgroundColor: AppColors.primary,
-              child: Icon(Icons.person, color: Colors.white, size: 24),
+        GestureDetector(
+          onTap: () => Navigator.of(context).pushNamed(AppRoutes.profile),
+          child: ClipOval(
+            child: Image.asset(
+              AppAssets.profile,
+              width: 44,
+              height: 44,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => const CircleAvatar(
+                radius: 22,
+                backgroundColor: AppColors.primary,
+                child: Icon(Icons.person, color: Colors.white, size: 24),
+              ),
             ),
           ),
         ),

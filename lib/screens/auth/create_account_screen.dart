@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../../core/app_colors.dart';
 import '../../core/app_text_styles.dart';
 import '../../routes.dart';
 import '../../widgets/common_widgets.dart';
+import 'components/phone_input_field.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});
@@ -14,7 +16,7 @@ class CreateAccountScreen extends StatefulWidget {
 class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
-  final _phoneController = TextEditingController(text: '202 555 0147');
+  final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
@@ -38,127 +40,80 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       body: SkyGradientBackground(
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 12),
-                const Center(child: AppLogo(width: 197, height: 66)),
-                const SizedBox(height: 32),
-                const Text(
+                const SizedBox(height: 36),
+                const Center(child: AppLogo(width: 140, height: 48)),
+                const SizedBox(height: 24),
+                Text(
                   'GET STARTED',
                   style: AppTextStyles.eyebrow,
+                  textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 8),
-                const Text(
+                const SizedBox(height: 4),
+                Text(
                   'Create your account',
-                  style: AppTextStyles.heading1,
+                  style: AppTextStyles.h1,
+                  textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 28),
                 AppTextField(
-                  label: 'Full Name',
-                  hintText: 'Enter Your Full Name',
+                  label: 'Full name',
+                  hintText: 'Kazuto Kirigaya',
                   controller: _nameController,
                 ),
                 const SizedBox(height: 16),
                 AppTextField(
-                  label: 'Email Address',
-                  hintText: 'Enter Your Email',
+                  label: 'Email address',
+                  hintText: 'name@example.com',
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                 ),
                 const SizedBox(height: 16),
-                // Phone field with country code picker box
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('Phone number', style: AppTextStyles.labelMedium),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Container(
-                          height: 52,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          decoration: BoxDecoration(
-                            color: AppColors.backgroundWhite,
-                            borderRadius: BorderRadius.circular(100),
-                            border: Border.all(color: AppColors.border),
-                          ),
-                          child: DropdownButtonHideUnderline(
-                            child: DropdownButton<String>(
-                              value: _selectedCountryCode,
-                              icon: const Icon(Icons.keyboard_arrow_down,
-                                  color: AppColors.textPrimary),
-                              items: const [
-                                DropdownMenuItem(value: '+1', child: Text('+1')),
-                                DropdownMenuItem(value: '+44', child: Text('+44')),
-                                DropdownMenuItem(value: '+880', child: Text('+880')),
-                              ],
-                              onChanged: (val) {
-                                if (val != null) {
-                                  setState(() {
-                                    _selectedCountryCode = val;
-                                  });
-                                }
-                              },
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: TextFormField(
-                            controller: _phoneController,
-                            keyboardType: TextInputType.phone,
-                            decoration: const InputDecoration(
-                              hintText: '202 555 0147',
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                PhoneInputField(
+                  controller: _phoneController,
+                  selectedCountryCode: _selectedCountryCode,
+                  onCountryCodeChanged: (code) {
+                    if (code != null) {
+                      setState(() => _selectedCountryCode = code);
+                    }
+                  },
                 ),
                 const SizedBox(height: 16),
                 AppTextField(
                   label: 'Password',
-                  hintText: '*******',
+                  hintText: 'Create a password',
                   controller: _passwordController,
                   obscureText: _obscurePassword,
                   suffixIcon: IconButton(
                     icon: Icon(
                       _obscurePassword
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      color: AppColors.textTertiary,
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                      color: AppColors.textSecondary,
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _obscurePassword = !_obscurePassword;
-                      });
-                    },
+                    onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                   ),
                 ),
                 const SizedBox(height: 16),
                 AppTextField(
-                  label: 'Confirm Password',
-                  hintText: '*******',
+                  label: 'Confirm password',
+                  hintText: 'Re-enter your password',
                   controller: _confirmPasswordController,
                   obscureText: _obscureConfirmPassword,
                   suffixIcon: IconButton(
                     icon: Icon(
                       _obscureConfirmPassword
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      color: AppColors.textTertiary,
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                      color: AppColors.textSecondary,
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _obscureConfirmPassword = !_obscureConfirmPassword;
-                      });
-                    },
+                    onPressed: () => setState(() => _obscureConfirmPassword = !_obscureConfirmPassword),
                   ),
                 ),
-                const SizedBox(height: 28),
+                const SizedBox(height: 24),
                 PrimaryButton(
                   text: 'Create Account',
                   onPressed: () {
@@ -169,25 +124,26 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
+                    Text(
                       'Already have an account? ',
-                      style: AppTextStyles.bodyMedium,
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                     GestureDetector(
                       onTap: () {
-                        Navigator.of(context)
-                            .pushReplacementNamed(AppRoutes.login);
+                        Navigator.of(context).pushReplacementNamed(
+                          AppRoutes.login,
+                        );
                       },
                       child: Text(
                         'Log in',
-                        style: AppTextStyles.linkBold.copyWith(
-                          color: AppColors.primary,
-                        ),
+                        style: AppTextStyles.linkBold,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 32),
               ],
             ),
           ),

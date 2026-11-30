@@ -59,8 +59,20 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: AppBottomNavBar(
         currentIndex: _navIndex,
         onTap: (index) {
+          if (index == 1) {
+            Navigator.of(context).pushNamed(AppRoutes.taxServices);
+            return;
+          }
           if (index == 2) {
             Navigator.of(context).pushNamed(AppRoutes.aiChat);
+            return;
+          }
+          if (index == 3) {
+            Navigator.of(context).pushNamed(AppRoutes.documents);
+            return;
+          }
+          if (index == 4) {
+            Navigator.of(context).pushNamed(AppRoutes.profile);
             return;
           }
           setState(() => _navIndex = index);

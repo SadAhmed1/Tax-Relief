@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/app_assets.dart';
 import '../../../core/app_colors.dart';
+import '../../../routes.dart';
 
 class TrialBanner extends StatelessWidget {
   const TrialBanner({super.key});
@@ -106,7 +107,8 @@ class TrialBanner extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () =>
+                        Navigator.of(context).pushNamed(AppRoutes.subscription),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor: AppColors.darkNavy,

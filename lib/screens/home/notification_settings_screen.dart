@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 import '../../core/app_text_styles.dart';
 import '../../widgets/common_widgets.dart';
+import 'components/setting_switch_item.dart';
 
 class NotificationSettingsScreen extends StatefulWidget {
   const NotificationSettingsScreen({super.key});
@@ -74,14 +75,14 @@ class _NotificationSettingsScreenState
                       ),
                       child: Column(
                         children: [
-                          _buildSwitchItem(
+                          SettingSwitchItem(
                             title: 'Fax updates',
                             subtitle: 'Sent, delivered and failed faxes.',
                             value: _faxUpdates,
                             onChanged: (v) => setState(() => _faxUpdates = v),
                           ),
                           const Divider(height: 1, indent: 16, endIndent: 16),
-                          _buildSwitchItem(
+                          SettingSwitchItem(
                             title: 'Subscription & billing',
                             subtitle: 'Trial ending, renewals and payments.',
                             value: _subscriptionBilling,
@@ -89,21 +90,21 @@ class _NotificationSettingsScreenState
                                 setState(() => _subscriptionBilling = v),
                           ),
                           const Divider(height: 1, indent: 16, endIndent: 16),
-                          _buildSwitchItem(
+                          SettingSwitchItem(
                             title: 'Tax deadlines',
                             subtitle: 'Reminders before key IRS dates.',
                             value: _taxDeadlines,
                             onChanged: (v) => setState(() => _taxDeadlines = v),
                           ),
                           const Divider(height: 1, indent: 16, endIndent: 16),
-                          _buildSwitchItem(
+                          SettingSwitchItem(
                             title: 'New articles',
                             subtitle: 'When a new tax guide is published.',
                             value: _newArticles,
                             onChanged: (v) => setState(() => _newArticles = v),
                           ),
                           const Divider(height: 1, indent: 16, endIndent: 16),
-                          _buildSwitchItem(
+                          SettingSwitchItem(
                             title: 'App updates',
                             subtitle: 'New features and improvements.',
                             value: _appUpdates,
@@ -134,7 +135,7 @@ class _NotificationSettingsScreenState
                           ),
                         ],
                       ),
-                      child: _buildSwitchItem(
+                      child: SettingSwitchItem(
                         title: 'Marketing emails',
                         subtitle: 'Tips, tax deadlines and product news.',
                         value: _marketingEmails,
@@ -156,45 +157,6 @@ class _NotificationSettingsScreenState
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildSwitchItem({
-    required String title,
-    required String subtitle,
-    required bool value,
-    required ValueChanged<bool> onChanged,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: AppTextStyles.labelMedium),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: AppTextStyles.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Switch(
-            value: value,
-            activeThumbColor: Colors.white,
-            activeTrackColor: AppColors.primary,
-            inactiveThumbColor: Colors.white,
-            inactiveTrackColor: AppColors.border,
-            trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
-            onChanged: onChanged,
-          ),
-        ],
       ),
     );
   }

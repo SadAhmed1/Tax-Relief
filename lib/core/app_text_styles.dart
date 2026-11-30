@@ -12,6 +12,13 @@ class AppTextStyles {
     height: 1.2,
   );
 
+  static const TextStyle h1 = TextStyle(
+    fontSize: 26,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+    height: 1.25,
+  );
+
   static const TextStyle heading2 = TextStyle(
     fontSize: 24,
     fontWeight: FontWeight.w700,
